@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Kalkulator_BMI.ViewModels"
+             x:DataType="vm:CalculatorViewModel"
+             x:Class="Kalkulator_BMI.MainPage"
+             Title="Kalkulator BMI">
+
+    <Grid RowSpacing="25" Padding="30,30,30,60"
+      RowDefinitions="*,Auto,Auto,Auto,Auto"
+      ColumnDefinitions="*,Auto"
+      ColumnSpacing="25">
+
+        <Entry Placeholder="Waga (kg)">
+            <Entry.Behaviors>
+                <local:NumericOnlyBehavior />
+            </Entry.Behaviors>
+        </Entry>
+
+        <Entry Placeholder="Wzrost (cm)">
+            <Entry.Behaviors>
+                <local:NumericOnlyBehavior />
+            </Entry.Behaviors>
+        </Entry>
+
+    </Grid>
+    
+</ContentPage>
