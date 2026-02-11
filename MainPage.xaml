@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Kalkulator_BMI.ViewModels"
+             xmlns:local="clr-namespace:Kalkulator_BMI.Behaviors"
+             x:DataType="vm:CalculatorViewModel"
+             x:Class="Kalkulator_BMI.MainPage"
+             Title="Kalkulator BMI">
+
+    <ContentPage.BindingContext>
+        <vm:CalculatorViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowSpacing="20" Padding="30,30,30,60"
+          RowDefinitions="Auto,Auto,Auto,Auto"
+          ColumnDefinitions="*"
+          ColumnSpacing="25">
+
+        <Label Grid.Row="0" Text="Wprowadź dane" FontSize="20" HorizontalOptions="Center" />
+
+        <Frame Grid.Row="1" HasShadow="False" CornerRadius="8" Padding="6"
+               BackgroundColor="{AppThemeBinding Light=#FFFFFFFF, Dark=#121212}"
+               BorderColor="{AppThemeBinding Light=#DDDDDD, Dark=#333333}">
+            <Entry Placeholder="Waga (kg)" Text="{Binding Weight}" Keyboard="Numeric" BackgroundColor="Transparent">
+                <Entry.Behaviors>
+                    <local:NumericOnlyBehavior />
+                </Entry.Behaviors>
+            </Entry>
+        </Frame>
+
+        <Frame Grid.Row="2" HasShadow="False" CornerRadius="8" Padding="6"
+               BackgroundColor="{AppThemeBinding Light=#FFFFFFFF, Dark=#121212}"
+               BorderColor="{AppThemeBinding Light=#DDDDDD, Dark=#333333}">
+            <Entry Placeholder="Wzrost (cm)" Text="{Binding Height}" Keyboard="Numeric" BackgroundColor="Transparent">
+                <Entry.Behaviors>
+                    <local:NumericOnlyBehavior />
+                </Entry.Behaviors>
+            </Entry>
+        </Frame>
+
+        <Button Grid.Row="3" Text="Oblicz" Command="{Binding CalculateCommand}" IsEnabled="{Binding IsFormValid}" HorizontalOptions="Fill" />
+
+    </Grid>
+
+</ContentPage>

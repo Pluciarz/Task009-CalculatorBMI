@@ -6,9 +6,14 @@
     xmlns:local="clr-namespace:Kalkulator_BMI"
     Title="Kalkulator_BMI">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+        <Tab Title="Kalkulator">
+            <ShellContent ContentTemplate="{DataTemplate local:MainPage}" />
+        </Tab>
+        <Tab Title="Ustawienia">
+            <ShellContent ContentTemplate="{DataTemplate local:Views.SettingsPage}" />
+        </Tab>
+    </TabBar>
+
 
 </Shell>

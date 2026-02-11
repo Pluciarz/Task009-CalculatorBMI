@@ -15,6 +15,13 @@ namespace Kalkulator_BMI
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+            builder.Services.AddTransient<MainPage>();
+            builder.Services.AddTransient<Views.ResultsPage>();
+            builder.Services.AddTransient<Views.SettingsPage>();
+            builder.Services.AddTransient<ViewModels.CalculatorViewModel>();
+
+            Routing.RegisterRoute("result", typeof(Views.ResultsPage));
+
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
