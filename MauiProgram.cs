@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using CommunityToolkit.Maui;
 
 namespace Kalkulator_BMI
 {
@@ -13,7 +14,7 @@ namespace Kalkulator_BMI
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-                });
+                }).UseMauiCommunityToolkit();
 
             builder.Services.AddTransient<MainPage>();
             builder.Services.AddTransient<Views.ResultsPage>();

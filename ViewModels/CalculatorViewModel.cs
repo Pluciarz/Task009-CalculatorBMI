@@ -1,47 +1,24 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System.Threading.Tasks;
 using Microsoft.Maui.Controls;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using System.Windows.Input;
 
 namespace Kalkulator_BMI.ViewModels
 {
-    public class CalculatorViewModel : INotifyPropertyChanged
+    public partial class CalculatorViewModel : ObservableObject
     {
-        string weightText = string.Empty;
-        string heightText = string.Empty;
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsFormValid))]
+        string weight = string.Empty;
 
-        public event PropertyChangedEventHandler? PropertyChanged;
-
-        public string Weight
-        {
-            get => weightText;
-            set
-            {
-                if (weightText == value)
-                    return;
-                weightText = value ?? string.Empty;
-                OnPropertyChanged();
-                OnPropertyChanged(nameof(IsFormValid));
-            }
-        }
-
-        public string Height
-        {
-            get => heightText;
-            set
-            {
-                if (heightText == value)
-                    return;
-                heightText = value ?? string.Empty;
-                OnPropertyChanged();
-                OnPropertyChanged(nameof(IsFormValid));
-            }
-        }
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsFormValid))]
+        string height = string.Empty;
 
         bool TryGetValues(out double w, out double h)
         {
             w = 0; h = 0;
-            return double.TryParse(weightText, out w) && double.TryParse(heightText, out h);
+            return double.TryParse(weight, out w) && double.TryParse(height, out h);
         }
 
         public bool IsFormValid
@@ -54,28 +31,32 @@ namespace Kalkulator_BMI.ViewModels
             }
         }
 
-        public ICommand CalculateCommand { get; }
-
         public CalculatorViewModel()
         {
-            CalculateCommand = new Command(OnCalculate, () => IsFormValid);
         }
 
-        private async void OnCalculate()
+        partial void OnWeightChanged(string value)
         {
-            if (!TryGetValues(out var weight, out var heightCm))
+            CalculateCommand.NotifyCanExecuteChanged();
+        }
+
+        partial void OnHeightChanged(string value)
+        {
+            CalculateCommand.NotifyCanExecuteChanged();
+        }
+
+        [RelayCommand(CanExecute = nameof(CanCalculate))]
+        private async Task CalculateAsync()
+        {
+            if (!TryGetValues(out var weightVal, out var heightCm))
                 return;
 
             var heightMeters = heightCm / 100.0;
-            var bmi = weight / (heightMeters * heightMeters);
+            var bmi = weightVal / (heightMeters * heightMeters);
 
             await Shell.Current.GoToAsync($"result?bmi={bmi:F2}");
         }
 
-        void OnPropertyChanged([CallerMemberName] string? name = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-            (CalculateCommand as Command)?.ChangeCanExecute();
-        }
+        private bool CanCalculate() => IsFormValid;
     }
 }
